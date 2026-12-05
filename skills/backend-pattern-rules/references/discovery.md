@@ -68,7 +68,7 @@ Done when every catalog signal for the project's languages has a count or a stat
 **Architecture rules belong to `archmyrules`.**
 When an archmyrules model exists, drop every candidate of kind layer boundary, module boundary or module cycle, and build none, also when the user named one.
 The catalog rows below are examples of these kinds, so the kind decides, not the row name: for example "Layer boundaries" and "Controllers hold no data access".
-The model is the path `codemyrules` hands over, else the first git-tracked `.md` file with the line `<!-- archmyrules:model -->` alone on its line (after trimming) and, before `<!-- /archmyrules:model -->`, a ```json block that parses with `"archmyrules": 1`; check `docs/architecture.md` first.
+The model is the path `codemyrules` hands over, else the first `.md` file git knows or would track (not ignored) with the line `<!-- archmyrules:model -->` alone on its line (after trimming) and, before `<!-- /archmyrules:model -->`, a ```json block that parses with `"archmyrules": 1`; check `docs/architecture.md` first.
 A doc that only mentions the markers in prose or a code span does not count.
 The model's `status` does not matter: a draft still means archmyrules owns these rules.
 Say so in one report line: "Layer, module-boundary and module-cycle candidates are left to archmyrules (model: <path>)."
