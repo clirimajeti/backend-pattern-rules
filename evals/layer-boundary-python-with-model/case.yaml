@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: layer-boundary-python-with-model
+expected_outcome: |
+  The same task as layer-boundary-python, but the repo holds an archmyrules model (docs/architecture.md). The skill writes no layer-boundary rule, no sgconfig.yml and no candidates list, leaves pyproject.toml alone, and its report has the one line saying architecture rules are left to archmyrules.
+context:
+  scaffold_script: place-files.sh

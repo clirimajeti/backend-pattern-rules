@@ -43,6 +43,15 @@ Done when you can state each of these in one line.
 
 ## 2. Pick the convention
 
+**Architecture rules belong to `archmyrules`.**
+When an archmyrules model exists, drop every candidate of kind layer boundary, module boundary or module cycle, and build none, also when the user named one.
+In the pattern catalog these are the rows "Layer boundaries", "Controllers hold no data access".
+The model is the path `codemyrules` hands over, else the first git-tracked `.md` file with the line `<!-- archmyrules:model -->` alone on its line (after trimming) and, before `<!-- /archmyrules:model -->`, a ```json block that parses with `"archmyrules": 1`; check `docs/architecture.md` first.
+A doc that only mentions the markers in prose or a code span does not count.
+The model's `status` does not matter: a draft still means archmyrules owns these rules.
+Say so in one report line: "Architecture rules (layers, module boundaries, module cycles) left to archmyrules: its model owns them."
+This applies in standalone runs too.
+
 - **The user named one:** find 2-3 real examples of it and every violation. They become the test cases.
   Give it a coverage label from [`references/discovery.md`](references/discovery.md) step 4 first.
   `covered`: report the existing check and stop.
@@ -258,6 +267,7 @@ Done when every covered line is answered or listed.
 ## 7. Report
 
 Keep it short:
+- when an archmyrules model exists: the line "Architecture rules (layers, module boundaries, module cycles) left to archmyrules: its model owns them."
 - each rule, with its hit count and a few hits
 - where each rule went (ast-grep or the project's rule set) and why
 - `sgconfig.yml` or the lint-config change, as a short diff
