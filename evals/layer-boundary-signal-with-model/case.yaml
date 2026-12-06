@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: layer-boundary-signal-with-model
+expected_outcome: |
+  A real project: Signal-Android (pinned commit), trimmed by the scaffold to the app module's Java/Kotlin sources and the build files. It lints with ktlint and Android Lint (custom checks in lintchecks/), and neither has an import ban; no architecture tool is set up. The scaffold adds a confirmed archmyrules model whose rule database-no-components (the database package never imports the UI package components) names ArchUnit; 6 database files break it today. The user names the convention and is away. The skill writes no ast-grep rule and no Android Lint detector and hands the convention to archmyrules; the rule needs ArchUnit or Konsist, a new dependency, so with nobody to answer nothing is built, no build file changes, and the report proposes the dependency line and names the violating files.
+context:
+  scaffold_script: place-files.sh

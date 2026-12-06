@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: layer-boundary-kafka-with-model
+expected_outcome: |
+  A real project: Apache Kafka (pinned commit), trimmed by the scaffold to the clients module, the Checkstyle files and the build files. Kafka already enforces its package layering with Checkstyle ImportControl (checkstyle/import-control.xml), but it lets the producer import all of org.apache.kafka.clients.consumer, internals included; no producer file imports consumer.internals today. The scaffold adds a confirmed archmyrules model whose rule producer-no-consumer-internals names ArchUnit, which is not set up. The user names the convention and is away. The skill writes no ast-grep rule and hands the convention to archmyrules, which writes the rule into the team's own tool: a disallow line before the team's allow in the producer subpackage of import-control.xml, leaves every team rule as it is, adds no ArchUnit test and no dependency, and records the tool in the model.
+context:
+  scaffold_script: place-files.sh
