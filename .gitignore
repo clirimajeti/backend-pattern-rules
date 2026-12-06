@@ -4,3 +4,4 @@ evals/results/
 .idea/
 notes/
 .lavish/
+.eval-deps/
