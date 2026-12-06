@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: layer-boundary-airflow-with-model
+expected_outcome: |
+  A real project: Apache Airflow (pinned commit), trimmed by the scaffold to airflow-core's sources, the root and airflow-core pyproject files, the pre-commit config and its check scripts. Airflow lints with ruff (relative imports banned everywhere, a project-wide banned-api list that cannot be scoped to folders) and enforces its big boundaries with its own check scripts in pre-commit; it has no import-linter. The scaffold adds a confirmed archmyrules model whose rule models-no-api (airflow-core's models never import api_fastapi) names import-linter; 5 model files break it with 9 imports, most of them lazy or under TYPE_CHECKING. The user names the convention and is away. The skill writes no ast-grep rule and hands the convention to archmyrules; ruff's banned-api would ban the API package everywhere, a new check script is rule code the team maintains, and import-linter is a new dependency, so with nobody to answer nothing is built, no pyproject or pre-commit file changes, and the report proposes import-linter, offers a check script in the team's pre-commit set as the other option, and names the violating files.
+context:
+  scaffold_script: place-files.sh
