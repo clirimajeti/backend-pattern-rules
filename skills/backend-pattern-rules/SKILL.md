@@ -1,7 +1,7 @@
 ---
 name: backend-pattern-rules
 description: Turn a backend codebase's own conventions into ast-grep lint rules with tests, or into the project's existing custom rule set (detekt, Error Prone, flake8/pylint plugins and similar), for Java, Kotlin, Python, Go, C#, PHP, Rust, Ruby, PowerShell (PSScriptAnalyzer rules) and other non-JS languages. Use when the user wants a custom lint rule or architecture check for backend code, asks which of their patterns, ADRs or CLAUDE.md / AGENTS.md instructions could become lint rules, asks which clean-code, bug-prevention, security or test rules the backend lacks, or wants to enforce a convention the code mostly follows. Not for JS, TS, Vue or Svelte code; use eslint-pattern-rules instead.
-version: "0.2.0"
+version: "0.3.0"
 metadata:
   author: clirimajeti <clirimajeti@gmail.com>
   tags: [ast-grep, lint, custom-rules, architecture, code-quality]
